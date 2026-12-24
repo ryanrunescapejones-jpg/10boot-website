@@ -15,7 +15,7 @@ YT, TW = 'https://www.youtube.com/@10boot', 'https://www.twitch.tv/10boottv'
 TT, IG = 'https://www.tiktok.com/@10bootosrs', 'https://www.instagram.com/10boot_osrs/'
 CONTACT = os.environ.get('CONTACT_EMAIL', '').strip()
 DESC = 'Guides, tips and tricks, streams, a Discord community and an in-game clan. Old School RuneScape PvM content for the average dude.'
-NAV = [('Home', '/'), ('The Bootcamp', CLAN), ('Videos', '/feed/'), ('Affiliates', '/affiliates/'), ('Merch', '/merch/'), ('Contact', '/contact/')]
+NAV = [('Home', '/'), ('Videos', '/feed/'), ('Affiliates', '/affiliates/'), ('Merch', '/merch/'), ('Contact', '/contact/'), ('Join the Community', CLAN)]
 FEED = sorted(json.load(open('data/feed.json')), key=lambda v: v['date'], reverse=True)
 MONTHS = 'January February March April May June July August September October November December'.split()
 day = lambda d: f"{int(d[8:])} {MONTHS[int(d[5:7]) - 1]} {d[:4]}"
