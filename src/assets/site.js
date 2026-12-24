@@ -18,7 +18,10 @@ document.addEventListener('click', e => {
       .forEach((li, i) => { li.hidden = i >= max; list.append(li); });
   }
   const c = e.target.closest('[data-copy]');
-  if (c) navigator.clipboard.writeText(location.href.split('#')[0]).then(() => { c.textContent = 'Link copied'; setTimeout(() => c.textContent = 'Copy link', 2500); });
+  if (c) {
+    const label = c.dataset.label ||= c.textContent;
+    navigator.clipboard?.writeText(c.dataset.copy || location.href.split('#')[0]).then(() => { c.textContent = 'Copied'; setTimeout(() => c.textContent = label, 2500); });
+  }
 });
 const live = document.getElementById('live');
 if (live && /10boot\.com$/.test(location.hostname)) {

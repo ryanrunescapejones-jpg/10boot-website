@@ -11,9 +11,11 @@ New YouTube videos are added every six hours. Twitch clips are not: add those to
 
 The contact address is a repository variable named `CONTACT_EMAIL` (Settings, Secrets and variables, Actions, Variables). Without it, the site points people to Discord.
 
+The Bossing Roadmap is unlisted: it is still at `/bossing-roadmap/`, but nothing links to it and search engines are asked to skip it. A comment in `src/build.py` says how to bring it back.
+
 To preview on your own computer, run `python3 src/build.py`, then `python3 -m http.server -d site` and open http://localhost:8000.
 
 ## Keep these
 
 - `slug` values in `src/data/feed.json` are the old shared video links. Changing one breaks links already posted.
-- The tip and merch buttons go to Streamlabs, which takes the payments.
+- The tip button goes to Streamlabs, which takes the payments.
