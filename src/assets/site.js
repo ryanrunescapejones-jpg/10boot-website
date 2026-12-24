@@ -1,4 +1,4 @@
-// Click-to-play videos, New/Popular sorting, copy link, and the Twitch player when the stream is live.
+// Click-to-play videos, New/Popular sorting, copy link, phone menu, and the Twitch player when the stream is live.
 document.addEventListener('click', e => {
   const v = e.target.closest('a[data-embed]');
   if (v && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
@@ -37,3 +37,6 @@ if (live && /10boot\.com$/.test(location.hostname)) {
   };
   document.head.append(s);
 }
+const bar=document.querySelector('.bar'),burger=bar.querySelector('.burger'),menu=o=>{bar.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>menu(burger.contains(e.target)&&!bar.classList.contains('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('open')){menu(false);burger.focus()}});
