@@ -15,6 +15,8 @@ The Bossing Roadmap is unlisted: it is still at `/bossing-roadmap/`, but nothing
 
 To preview on your own computer, run `python3 src/build.py`, then `python3 -m http.server -d site` and open http://localhost:8000.
 
+The three "Start here" videos on the homepage are the `START_HERE` list near the top of `src/build.py`. Merch is out of the menu until it launches: the line above `NAV` in the same file says how to bring it back.
+
 ## Keep these
 
 - `slug` values in `src/data/feed.json` are the old shared video links. Changing one breaks links already posted.

@@ -16,7 +16,14 @@ YT, TW = 'https://www.youtube.com/@10boot', 'https://www.twitch.tv/10boottv'
 TT, IG = 'https://www.tiktok.com/@10bootosrs', 'https://www.instagram.com/10boot_osrs/'
 CONTACT = os.environ.get('CONTACT_EMAIL', '').strip()
 DESC = 'Guides, tips and tricks, streams, a Discord community and an in-game clan. Old School RuneScape PvM content for the average dude.'
-NAV = [('Home', '/'), ('Videos', '/feed/'), ('Affiliates', '/affiliates/'), ('Merch', '/merch/'), ('Contact', '/contact/'), ('Join the Community', CLAN)]
+# Merch is out of the menu until it launches. To bring it back, add ('Merch', '/merch/') before Contact.
+NAV = [('Home', '/'), ('Videos', '/feed/'), ('Affiliates', '/affiliates/'), ('Contact', '/contact/'), ('Join the Community', CLAN)]
+# The three "Start here" videos on the homepage: label, then the last part of the video's address on this site.
+START_HERE = [
+    ('New to the game', '57952708_the_only_new_player_guide_you_need_osrs'),
+    ('Ready to boss', '57895821_the_only_bossing_ladder_you_need_noob_t'),
+    ('Sorting your gear', '57936956_the_only_gear_progression_guide_you_need'),
+]
 FEED = sorted(json.load(open('data/feed.json')), key=lambda v: v['date'], reverse=True)
 MONTHS = 'January February March April May June July August September October November December'.split()
 day = lambda d: f"{int(d[8:])} {MONTHS[int(d[5:7]) - 1]} {d[:4]}"
@@ -58,10 +65,11 @@ panel = lambda title, body: f'<section class="panel"><h2 class="title">{title}</
 btn = lambda text, url, cls='': f'<a class="btn rs {cls}" href="{url}">{text}</a>'
 def player(vid, title, lazy=True):
     return f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-embed="https://www.youtube-nocookie.com/embed/{vid}?autoplay=1" data-title="{h(title)}" aria-label="Play {h(title)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt=""{" loading=lazy" if lazy else ""}><span class="play rs">Play</span></a>'
-def card(v, n, hidden=False):
+def cell(v):
     pic = f'<img src="https://i.ytimg.com/vi/{v["id"]}/mqdefault.jpg" alt="" loading="lazy">' if v['source'] == 'youtube' else '<span class="clip rs">Twitch clip</span>'
     views = f'{v["views"]:,} views, ' if v['views'] else ''
-    return f'<li data-n="{n}" data-views="{v["views"]}"{" hidden" if hidden else ""}><a class="cell" href="/feed/{v["slug"]}/"><span class="video">{pic}</span><b>{h(v["title"])}</b><small>{views}{day(v["date"])}</small></a></li>'
+    return f'<a class="cell" href="/feed/{v["slug"]}/"><span class="video">{pic}</span><b>{h(v["title"])}</b><small>{views}{day(v["date"])}</small></a>'
+card = lambda v, n, hidden=False: f'<li data-n="{n}" data-views="{v["views"]}"{" hidden" if hidden else ""}>{cell(v)}</li>'
 SORT = '<div class="sort" role="group" aria-label="Sort videos"><button type="button" data-by="new" aria-pressed="true">New</button><button type="button" data-by="views" aria-pressed="false">Popular</button></div>'
 SOON = '<div class="soon"><img src="/assets/bootcamp-sticker.webp" width="431" height="394" alt=""><div><p class="rs y">Coming soon</p><p>Clan merch is on its way. Join the Discord to hear about it first.</p>' + btn('Join Discord', DISCORD) + '</div></div>'
 # Latest and Popular show full videos only. update_feed.py sets each upload's kind: video, short or stream.
@@ -70,20 +78,26 @@ OTHERS = [v for v in FEED if v.get('kind') != 'video']
 # The most viewed videos must be on the home page for the Popular button, even when they are older.
 top = {v['slug'] for v in sorted(VIDEOS, key=lambda v: -v['views'])[:12]}
 home_cards = ''.join(card(v, n, n >= 12) for n, v in enumerate(VIDEOS) if n < 12 or v['slug'] in top)
+by_slug = {v['slug']: v for v in FEED}
+for label, slug in START_HERE:
+    if slug not in by_slug: raise SystemExit(f'START_HERE: no video in data/feed.json has the slug "{slug}" ({label})')
+start_cards = ''.join(f'<li><h3 class="rs">{h(label)}</h3>{cell(by_slug[slug])}</li>' for label, slug in START_HERE)
 
 write('/', '10boot OSRS Community Hub', f'''<div class="hero"><div class="in"><div class="pitch"><h1>I'm 10boot!</h1>
 <p>I help Old School RuneScape players get into PvM and bossing without the confusion, gatekeeping, or max-gear requirements people think they need.</p>
-<nav class="menu links" aria-label="Find me on"><h2>Choose Option</h2><a class="rs" href="{YT}">Watch <span class="n">YouTube</span></a><a class="rs" href="{TW}">Follow <span class="s">Twitch</span></a><a class="rs" href="{TT}">Follow <span class="i">TikTok</span></a><a class="rs" href="{IG}">Follow <span class="i">Instagram</span></a><a class="rs" href="{DISCORD}">Join <span class="n">Discord</span></a></nav></div></div></div>
+<nav class="menu links" aria-label="Find me on"><h2>Choose Option</h2><a class="rs" href="{YT}">Watch <span class="n">YouTube</span></a><a class="rs" href="{TW}">Follow <span class="s">Twitch</span></a><a class="rs" href="{DISCORD}">Join <span class="n">Discord</span></a></nav></div></div></div>
 <div class="in"><section class="panel live" id="live" hidden><h2 class="title">Live now on Twitch</h2><div class="body"><div class="wide"><div class="video"></div><div class="chatbox"></div></div></div></section>
-<section class="wide flip about"><div class="panel"><img class="photo" src="/assets/portrait.webp" width="720" height="720" alt="10boot's character, with a moustache and a red jacket"></div>
-<div class="scroll-panel"><div class="body prose"><h2 style="color:var(--jred)">About me</h2><p>Most of my content is aimed at beginner and mid-level players who want to learn boss mechanics, improve their fundamentals, and actually enjoy the game instead of feeling stuck or overwhelmed.</p>
-<p>I make OSRS PvM guides covering boss mechanics, gear progression, upgrades on a budget, and practical tips that make difficult content feel achievable, even if you’re not maxed and not rich.</p>
-<p>My goal is to explain things in the simplest, most accessible way possible so you can improve faster, build confidence, and start taking on content you might not have thought was possible before.</p><p>Thanks for checking me out!</p></div></div></section>
+{panel('Start here', f'<ul class="cards picks">{start_cards}</ul>')}
 {panel('Latest videos', SORT + f'<ul class="cards" id="videos" data-show="12">{home_cards}</ul>' + btn('View all videos', '/feed/'))}
+<section class="panel" id="offline"><h2 class="title">Follow me on Twitch</h2><div class="body prose"><p>I stream learner raids and learn new content on my own account. Learners welcome. Come hang out.</p>{btn('Follow on Twitch', TW)}</div></section>
 <section class="wide flip"><a class="panel" href="{DISCORD}"><img class="photo pix" src="/assets/bootcamp-discord.webp" width="500" height="500" alt="Join the Bootcamp clan and Discord community" loading="lazy"></a>
 <div class="panel"><h2 class="title">Join the Discord</h2><div class="body prose"><p>My Discord isn’t just a place to hang out. It’s a place to improve.</p><p>We have dedicated, experienced players that are keen to get you up to scratch and help build up our community! Whether you’re preparing for your first fire cape or learning raids, there are people ready to help.</p>
 <p>We also have an active in-game clan, so you’re not stuck playing solo. You can find teams, learn group content, or just play alongside other people working toward the same goals.</p><p>The community is open to everyone. The focus is on helping each other improve without ego or gatekeeping.</p>
 <div class="acts">{btn('Join Discord', DISCORD)}{btn('About The Bootcamp', CLAN + '#about-us', 'btn-inv')}</div></div></div></section>
+<section class="wide flip about"><div class="panel"><img class="photo" src="/assets/portrait.webp" width="720" height="720" alt="10boot's character, with a moustache and a red jacket" loading="lazy"></div>
+<div class="scroll-panel"><div class="body prose"><h2 style="color:var(--jred)">About me</h2><p>I make OSRS PvM guides covering boss mechanics, gear progression, upgrades on a budget, and practical tips that make difficult content feel achievable, even if you're not maxed and not rich.</p>
+<p>Most of my content is aimed at beginner and mid-level players who want to learn boss mechanics, improve their fundamentals, and actually enjoy the game instead of feeling stuck or overwhelmed.</p>
+<p>Thanks for checking me out!</p></div></div></section>
 {panel('Merch', SOON)}</div>''', home=True)
 
 ROAD = [('Scurrius', 'agJ_R6m0o3k', ['The first real boss on any PvMer’s journey. A great introduction to prayer and movement mechanics. If you’re just getting started, even if you have some high stats already, Scurrius is worth learning!']),
