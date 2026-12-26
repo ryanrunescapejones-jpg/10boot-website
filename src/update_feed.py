@@ -8,8 +8,9 @@ import xml.etree.ElementTree as ET
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 CHANNEL = 'KsNr9yx9iMZQFt0VG3u4eA'
 URL = 'https://www.youtube.com/feeds/videos.xml?channel_id=UC' + CHANNEL
-# YouTube keeps automatic playlists per kind, newest and most viewed. They are not documented, so page checks back them up.
-LISTS = {'UULF': 'video', 'UULP': 'video', 'UUSH': 'short', 'UUPS': 'short', 'UULV': 'stream', 'UUPV': 'stream'}
+# YouTube keeps automatic playlists of full videos and Shorts, newest and most viewed. They are not documented.
+# There is none for streams on this channel, so check() finds those.
+LISTS = {'UULF': 'video', 'UULP': 'video', 'UUSH': 'short', 'UUPS': 'short'}
 A, Y, M = '{http://www.w3.org/2005/Atom}', '{http://www.youtube.com/xml/schemas/2015}', '{http://search.yahoo.com/mrss/}'
 
 def merge(xml, feed):

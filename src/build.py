@@ -63,9 +63,12 @@ def card(v, n, hidden=False):
     return f'<li data-n="{n}" data-views="{v["views"]}"{" hidden" if hidden else ""}><a class="cell" href="/feed/{v["slug"]}/"><span class="video">{pic}</span><b>{h(v["title"])}</b><small>{views}{day(v["date"])}</small></a></li>'
 SORT = '<div class="sort" role="group" aria-label="Sort videos"><button type="button" data-by="new" aria-pressed="true">New</button><button type="button" data-by="views" aria-pressed="false">Popular</button></div>'
 SOON = '<div class="soon"><img src="/assets/bootcamp-sticker.webp" width="431" height="394" alt=""><div><p class="rs y">Coming soon</p><p>Clan merch is on its way. Join the Discord to hear about it first.</p>' + btn('Join Discord', DISCORD) + '</div></div>'
+# Latest and Popular show full videos only. update_feed.py sets each upload's kind: video, short or stream.
+VIDEOS = [v for v in FEED if v.get('kind') == 'video']
+OTHERS = [v for v in FEED if v.get('kind') != 'video']
 # The most viewed videos must be on the home page for the Popular button, even when they are older.
-top = {v['slug'] for v in sorted(FEED, key=lambda v: -v['views'])[:12]}
-home_cards = ''.join(card(v, n, n >= 12) for n, v in enumerate(FEED) if n < 12 or v['slug'] in top)
+top = {v['slug'] for v in sorted(VIDEOS, key=lambda v: -v['views'])[:12]}
+home_cards = ''.join(card(v, n, n >= 12) for n, v in enumerate(VIDEOS) if n < 12 or v['slug'] in top)
 
 write('/', '10boot OSRS Community Hub', f'''<div class="hero"><div class="in"><div class="pitch"><h1>I'm 10boot!</h1>
 <p>I help Old School RuneScape players get into PvM and bossing without the confusion, gatekeeping, or max-gear requirements people think they need.</p>
@@ -112,7 +115,9 @@ write('/tip/', 'Tip', f'''<h1>Leave a tip</h1><section class="panel"><div class=
 CMDS = [('!discord', f'Join the Discord for an awesome community of players. If you’re a noob, grandmaster, or anything in-between, come say hi. <a class="plain" href="{DISCORD}">Join Discord</a>'), ('!youtube', f'Check me out on YouTube for mid-game friendly boss guides, tips and tricks, and more! <a class="plain" href="{YT}">10boot on YouTube</a>'), ('!links', 'Check out all my links on my webpage, <a class="plain" href="/">10boot.com</a>.'), ('!twitch', f'The community is way more active on Twitch. Come hang out. <a class="plain" href="{TW}">10boottv on Twitch</a>'), ('!raffle', 'Join the active raffle.'), ('!quote', 'Trigger a random or specific quote.'), ('!join', 'Join the queue.'), ('!leave', 'Leave the queue.'), ('!vote', 'Register your vote.'), ('!bet', 'Register your bet.'), ('!mybet', 'Check what you have bet on.'), ('!merch', 'Get a link to the merch store.'), ('!redeem', 'Redeem items from the loyalty store through chat.')]
 write('/cloudbot/', 'Chat commands', f'<h1>Chat commands</h1><p class="lede">Type these in <a class="plain" href="{TW}">Twitch chat</a> while I’m live.</p><section class="panel"><div class="body"><table><thead><tr><th class="rs" scope="col">Command</th><th class="rs" scope="col">What it does</th></tr></thead><tbody>' + ''.join(f'<tr><td>{c}</td><td>{t}</td></tr>' for c, t in CMDS) + '</tbody></table></div></section>', 'Commands you can use in 10boot’s Twitch chat.')
 
-write('/feed/', 'Videos and clips', f'<h1>Videos and clips</h1><section class="panel"><div class="body">{SORT}<ul class="cards" id="videos">{"".join(card(v, n) for n, v in enumerate(FEED))}</ul></div></section>', 'Every 10boot OSRS video, stream and clip.')
+all_videos = SORT + '<ul class="cards" id="videos">' + ''.join(card(v, n) for n, v in enumerate(VIDEOS)) + '</ul>'
+others = '<ul class="cards">' + ''.join(card(v, n) for n, v in enumerate(OTHERS)) + '</ul>'
+write('/feed/', 'Videos and clips', '<h1>Videos and clips</h1>' + panel('Videos', all_videos) + panel('Shorts, streams and clips', others), 'Every 10boot OSRS video, stream and clip.')
 for n, v in enumerate(FEED):
     yt = v['source'] == 'youtube'; link = quote(f'{SITE}/feed/{v["slug"]}/', ''); t = v['title']; img = None
     if yt:
