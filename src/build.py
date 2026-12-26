@@ -100,7 +100,7 @@ write('/affiliates/', 'Affiliates', f'''<h1>Affiliates</h1><p class="lede">Purch
 <div class="code"><span><small>10% discount code</small><b class="rs">10BOOT</b></span><button type="button" class="btn rs btn-inv" data-copy="10BOOT">Copy code</button></div>{btn('Shop Creator Crafted', CC)}</div></section>
 <section class="panel aff rev"><div class="prose"><h2>Natura Pine</h2><p class="lede">Flavoured toothpicks made from natural birch wood.</p>
 <div class="code"><span><small>10% discount code</small><b class="rs">Boot</b></span><button type="button" class="btn rs btn-inv" data-copy="Boot">Copy code</button></div><div class="acts">{btn('Shop UK and EU', NATURA_EU)}{btn('Shop US', NATURA_US)}</div></div>
-<div class="shot pine" aria-hidden="true"><b class="rs">Natura Pine</b><span class="rs">Flavoured toothpicks</span></div></section>
+<a class="shot pine" href="{NATURA_EU}" tabindex="-1" aria-hidden="true"><img class="photo" src="/assets/natura-pine.webp" width="1000" height="760" alt=""></a></section>
 <section class="panel aff"><a class="shot white" href="{AMAZON}" tabindex="-1" aria-hidden="true"><img class="photo" src="/assets/amazon.webp" width="900" height="506" alt=""></a>
 <div class="prose"><h2>My setup on Amazon</h2><p class="lede">Take a look at the peripherals and streaming equipment I use.</p>
 <nav class="menu" aria-label="Amazon links"><h3>Choose Option</h3><a class="rs" href="{AMAZON}">Browse <span class="i">My Amazon shop</span></a><a class="rs" href="https://amzn.to/4aPQKcp">View <span class="i">Gaming peripherals</span></a></nav></div></section>
