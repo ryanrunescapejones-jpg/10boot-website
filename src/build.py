@@ -10,7 +10,7 @@ SITE, OUT = 'https://10boot.com', '../site'
 DISCORD = 'https://discord.com/invite/3hx3jBcs7Z'
 STREAMLABS = 'https://streamlabs.com/10boottv1'
 CC, AMAZON = 'https://creatorcrafted.com/?ref=10boot', 'https://www.amazon.co.uk/shop/10bootosrs'
-CLAN = '//bootcamp.10boot.com/'  # opens over http or https, whichever the visitor is using
+CLAN = 'https://bootcamp.10boot.com/'
 YT, TW = 'https://www.youtube.com/@10boot', 'https://www.twitch.tv/10boottv'
 TT, IG = 'https://www.tiktok.com/@10bootosrs', 'https://www.instagram.com/10boot_osrs/'
 CONTACT = os.environ.get('CONTACT_EMAIL', '').strip()
@@ -49,7 +49,7 @@ def write(path, title, body, desc=DESC, image=None, index=True, home=False, unli
     save(path, html)
 
 def redirect(path, to):
-    rel = to if to.startswith('//') else '../' * path.count('/', 1) + to.lstrip('/')
+    rel = to if to.startswith('https://') else '../' * path.count('/', 1) + to.lstrip('/')
     save(path, f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>10boot</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={rel}"><p><a href="{rel}">Continue to 10boot.com</a></p></html>')
 
 panel = lambda title, body: f'<section class="panel"><h2 class="title">{title}</h2><div class="body">{body}</div></section>'
