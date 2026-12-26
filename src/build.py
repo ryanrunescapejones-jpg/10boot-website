@@ -72,9 +72,9 @@ def cell(v):
 card = lambda v, n, hidden=False: f'<li data-n="{n}" data-views="{v["views"]}"{" hidden" if hidden else ""}>{cell(v)}</li>'
 SORT = '<div class="sort" role="group" aria-label="Sort videos"><button type="button" data-by="new" aria-pressed="true">New</button><button type="button" data-by="views" aria-pressed="false">Popular</button></div>'
 SOON = '<div class="soon"><img src="/assets/bootcamp-sticker.webp" width="431" height="394" alt=""><div><p class="rs y">Coming soon</p><p>Clan merch is on its way. Join the Discord to hear about it first.</p>' + btn('Join Discord', DISCORD) + '</div></div>'
-# Latest and Popular show full videos only. update_feed.py sets each upload's kind: video, short or stream.
+# The homepage and the Videos page list full videos only. Shorts, streams and clips keep their own pages, so old links work.
+# update_feed.py sets each upload's kind: video, short or stream.
 VIDEOS = [v for v in FEED if v.get('kind') == 'video']
-OTHERS = [v for v in FEED if v.get('kind') != 'video']
 # The most viewed videos must be on the home page for the Popular button, even when they are older.
 top = {v['slug'] for v in sorted(VIDEOS, key=lambda v: -v['views'])[:12]}
 home_cards = ''.join(card(v, n, n >= 12) for n, v in enumerate(VIDEOS) if n < 12 or v['slug'] in top)
@@ -131,8 +131,7 @@ CMDS = [('!discord', f'Join the Discord for an awesome community of players. If 
 write('/cloudbot/', 'Chat commands', f'<h1>Chat commands</h1><p class="lede">Type these in <a class="plain" href="{TW}">Twitch chat</a> while I’m live.</p><section class="panel"><div class="body"><table><thead><tr><th class="rs" scope="col">Command</th><th class="rs" scope="col">What it does</th></tr></thead><tbody>' + ''.join(f'<tr><td>{c}</td><td>{t}</td></tr>' for c, t in CMDS) + '</tbody></table></div></section>', 'Commands you can use in 10boot’s Twitch chat.')
 
 all_videos = SORT + '<ul class="cards" id="videos">' + ''.join(card(v, n) for n, v in enumerate(VIDEOS)) + '</ul>'
-others = '<ul class="cards">' + ''.join(card(v, n) for n, v in enumerate(OTHERS)) + '</ul>'
-write('/feed/', 'Videos and clips', '<h1>Videos and clips</h1>' + panel('Videos', all_videos) + panel('Shorts, streams and clips', others), 'Every 10boot OSRS video, stream and clip.')
+write('/feed/', 'Videos', f'<h1>Videos</h1><section class="panel"><div class="body">{all_videos}</div></section>', 'Every full-length 10boot OSRS video.')
 for n, v in enumerate(FEED):
     yt = v['source'] == 'youtube'; link = quote(f'{SITE}/feed/{v["slug"]}/', ''); t = v['title']; img = None
     if yt:

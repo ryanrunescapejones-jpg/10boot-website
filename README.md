@@ -7,7 +7,7 @@
 1. Edit the wording and links in `src/build.py`. Pictures are in `src/assets`.
 2. Commit to `main`. GitHub builds and publishes the site by itself.
 
-New YouTube videos are added every six hours. Latest and Popular show full videos only: Shorts and streams are sorted out automatically and listed lower on the Videos page. Twitch clips are not: add those to the top of `src/data/feed.json`.
+New YouTube videos are added every six hours. The homepage and the Videos page list full videos only: Shorts, streams and Twitch clips are left out automatically, but keep their own pages so old links work. Twitch clips are not: add those to the top of `src/data/feed.json`.
 
 The contact address is a repository variable named `CONTACT_EMAIL` (Settings, Secrets and variables, Actions, Variables). Without it, the site points people to Discord.
 
