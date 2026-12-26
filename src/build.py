@@ -80,10 +80,9 @@ write('/', '10boot OSRS Community Hub', f'''<div class="hero"><div class="in"><d
 <div class="panel"><h2 class="title">Join the Discord</h2><div class="body prose"><p>My Discord isn’t just a place to hang out. It’s a place to improve.</p><p>We have dedicated, experienced players that are keen to get you up to scratch and help build up our community! Whether you’re preparing for your first fire cape or learning raids, there are people ready to help.</p>
 <p>We also have an active in-game clan, so you’re not stuck playing solo. You can find teams, learn group content, or just play alongside other people working toward the same goals.</p><p>The community is open to everyone. The focus is on helping each other improve without ego or gatekeeping.</p>
 <div class="acts">{btn('Join Discord', DISCORD)}{btn('About The Bootcamp', CLAN + '#about-us', 'btn-inv')}</div></div></div></section>
-<section class="wide"><div class="panel"><h2 class="title">Affiliate links</h2><div class="body prose"><p>Purchasing from my affiliate links massively helps support the channel. I appreciate it!</p>
-<div class="acts">{btn('Gaming peripherals', 'https://amzn.to/4aPQKcp')}{btn('Creator Crafted', CC)}</div><p>Use the code <b>10BOOT</b> for 10% off at Creator Crafted.</p><p>If you're interested in sponsoring me, {sponsor}.</p></div></div>
-<a class="panel" href="{CC}"><img class="photo" src="/assets/creator-crafted-code.webp" width="500" height="500" alt="Creator Crafted, 10% discount code 10BOOT" loading="lazy"></a></section>
-{panel('Merch', SOON)}</div>''', home=True)
+{panel('Merch', SOON)}
+<section class="panel"><h2 class="title">Affiliate links</h2><div class="body prose"><p>Purchasing from my affiliate links massively helps support the channel. I appreciate it!</p>
+<div class="acts">{btn('Gaming peripherals', 'https://amzn.to/4aPQKcp')}{btn('Creator Crafted', CC)}</div><p>Use the code <b>10BOOT</b> for 10% off at Creator Crafted.</p><p>If you're interested in sponsoring me, {sponsor}.</p></div></section></div>''', home=True)
 
 ROAD = [('Scurrius', 'agJ_R6m0o3k', ['The first real boss on any PvMer’s journey. A great introduction to prayer and movement mechanics. If you’re just getting started, even if you have some high stats already, Scurrius is worth learning!']),
 ('Moons of Peril', '9CvOElrLTbQ', ['A great introduction to more advanced movement mechanics, a decent money maker, and basically essential content for any ironman in 2026.', 'Check out the Moons of Peril. This is a great step up from Scurrius. It allows you to focus on movement and really develop your skills, no prayer switching required!']),
