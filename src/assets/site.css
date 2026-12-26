@@ -31,6 +31,9 @@ table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:400;col
 .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .soon{display:flex;align-items:center;justify-content:center;gap:32px;padding:16px 0}.soon img{width:200px;height:auto;image-rendering:auto}.soon .y{font-size:48px;margin-bottom:10px}
 .about{align-items:stretch}.about .photo{height:100%;object-fit:cover}
+/* The whole logo always shows. Where the text beside it is taller, sky and ground colours fill the rest of the frame. */
+.discord .photo{object-fit:contain;background:linear-gradient(#b5c8dc 50%,#565533 50%)}
+@media(min-width:1160px){.wide.about{grid-template-columns:minmax(0,430px) minmax(0,1fr)}.discord .photo{object-fit:cover}}
 .aff{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background-clip:padding-box}.aff.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.aff .prose{align-self:center;padding:28px 32px}.aff .prose h2{font-size:48px}.aff .lede{margin-bottom:18px}
 .shot{display:block;border-right:2px solid var(--ink);background:#000;min-height:380px}.rev .shot{border-right:0;border-left:2px solid var(--ink)}.shot img{height:100%;object-fit:cover}.white{background:#fff;padding:32px}.white img{object-fit:contain}
 .pine{background:#1f3d2a}.pine img{object-fit:contain}
