@@ -7,7 +7,7 @@
 1. Edit the wording and links in `src/build.py`. Pictures are in `src/assets`.
 2. Commit to `main`. GitHub builds and publishes the site by itself.
 
-New YouTube videos are added every six hours. Twitch clips are not: add those to the top of `src/data/feed.json`.
+New YouTube videos are added every six hours. Latest and Popular show full videos only: Shorts and streams are sorted out automatically and listed lower on the Videos page. Twitch clips are not: add those to the top of `src/data/feed.json`.
 
 The contact address is a repository variable named `CONTACT_EMAIL` (Settings, Secrets and variables, Actions, Variables). Without it, the site points people to Discord.
 
@@ -19,3 +19,4 @@ To preview on your own computer, run `python3 src/build.py`, then `python3 -m ht
 
 - `slug` values in `src/data/feed.json` are the old shared video links. Changing one breaks links already posted.
 - The tip button goes to Streamlabs, which takes the payments.
+- Visits per page are counted by GoatCounter: https://10boot.goatcounter.com. The Bootcamp site uses the same account.

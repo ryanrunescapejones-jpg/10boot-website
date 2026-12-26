@@ -37,7 +37,8 @@ def write(path, title, body, desc=DESC, image=None, index=True, home=False, unli
 {f'<link rel="canonical" href="{SITE}{path}">' if index and not unlisted else '<meta name="robots" content="noindex">'}
 <meta property="og:type" content="website"><meta property="og:site_name" content="10boot OSRS"><meta property="og:title" content="{h(head_title)}"><meta property="og:description" content="{h(desc)}">
 <meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{image or SITE + '/assets/social.png'}"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/clan-style.css"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head><body>
+<link rel="stylesheet" href="/assets/clan-style.css"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://10boot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="in"><a href="/"><img class="me" src="/assets/avatar.webp" width="40" height="40" alt=""><b class="rs">10Boot OSRS</b></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul>{nav}</ul></nav></div></header>
 <main id="main">{body if home else f'<div class="in page">{body}</div>'}</main>
