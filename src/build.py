@@ -9,6 +9,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SITE, OUT = 'https://10boot.com', '../site'
 DISCORD = 'https://discord.com/invite/3hx3jBcs7Z'
 STREAMLABS = 'https://streamlabs.com/10boottv1'
+NATURA_EU, NATURA_US = 'https://naturapineeurope.com/?ref=BOOT', 'https://naturapine.com/?ref=BOOT'
 CC, AMAZON = 'https://creatorcrafted.com/?ref=10boot', 'https://www.amazon.co.uk/shop/10bootosrs'
 CLAN = 'https://bootcamp.10boot.com/'
 YT, TW = 'https://www.youtube.com/@10boot', 'https://www.twitch.tv/10boottv'
@@ -97,10 +98,13 @@ write('/affiliates/', 'Affiliates', f'''<h1>Affiliates</h1><p class="lede">Purch
 <section class="panel aff"><a class="shot" href="{CC}" tabindex="-1" aria-hidden="true"><img class="photo" src="/assets/creator-crafted.webp" width="500" height="500" alt=""></a>
 <div class="prose"><h2>Creator Crafted</h2><p class="lede">Awesome OSRS merch made by the community.</p>
 <div class="code"><span><small>10% discount code</small><b class="rs">10BOOT</b></span><button type="button" class="btn rs btn-inv" data-copy="10BOOT">Copy code</button></div>{btn('Shop Creator Crafted', CC)}</div></section>
-<section class="panel aff rev"><div class="prose"><h2>My setup on Amazon</h2><p class="lede">Take a look at the peripherals and streaming equipment I use.</p>
-<nav class="menu" aria-label="Amazon links"><h3>Choose Option</h3><a class="rs" href="{AMAZON}">Browse <span class="i">My Amazon shop</span></a><a class="rs" href="https://amzn.to/4aPQKcp">View <span class="i">Gaming peripherals</span></a></nav></div>
-<a class="shot white" href="{AMAZON}" tabindex="-1" aria-hidden="true"><img class="photo" src="/assets/amazon.webp" width="900" height="506" alt=""></a></section>
-<p class="note">These are affiliate links, so I may earn a commission when you buy through them.</p>''', 'Creator Crafted OSRS merch with 10% off, and the peripherals and streaming equipment 10boot uses.')
+<section class="panel aff rev"><div class="prose"><h2>Natura Pine</h2><p class="lede">Flavoured toothpicks made from natural birch wood.</p>
+<div class="code"><span><small>10% discount code</small><b class="rs">Boot</b></span><button type="button" class="btn rs btn-inv" data-copy="Boot">Copy code</button></div><div class="acts">{btn('Shop UK and EU', NATURA_EU)}{btn('Shop US', NATURA_US)}</div></div>
+<div class="shot pine" aria-hidden="true"><b class="rs">Natura Pine</b><span class="rs">Flavoured toothpicks</span></div></section>
+<section class="panel aff"><a class="shot white" href="{AMAZON}" tabindex="-1" aria-hidden="true"><img class="photo" src="/assets/amazon.webp" width="900" height="506" alt=""></a>
+<div class="prose"><h2>My setup on Amazon</h2><p class="lede">Take a look at the peripherals and streaming equipment I use.</p>
+<nav class="menu" aria-label="Amazon links"><h3>Choose Option</h3><a class="rs" href="{AMAZON}">Browse <span class="i">My Amazon shop</span></a><a class="rs" href="https://amzn.to/4aPQKcp">View <span class="i">Gaming peripherals</span></a></nav></div></section>
+<p class="note">These are affiliate links, so I may earn a commission when you buy through them.</p>''', 'Creator Crafted OSRS merch and Natura Pine toothpicks with 10% off, and the peripherals and streaming equipment 10boot uses.')
 
 reach = f'''<p class="lede">For business enquiries and sponsorship, please contact me via email.</p><p><a href="mailto:{h(CONTACT)}">{h(CONTACT)}</a></p>{btn('Send an email', 'mailto:' + h(CONTACT))}''' if CONTACT else f'<p class="lede">For business enquiries and sponsorship, please message me on Discord.</p>{btn("Join Discord", DISCORD)}'
 write('/contact/', 'Contact', f'''<h1>Contact</h1><section class="panel"><div class="body prose">{reach}<p style="margin-top:16px">For help with a boss, or just to chat, <a href="{DISCORD}">come and find us on Discord</a>.</p></div></section>''', 'Contact 10boot about business enquiries and sponsorship.')
