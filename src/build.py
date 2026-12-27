@@ -5,7 +5,7 @@ The contact address comes from the CONTACT_EMAIL setting; without it, pages poin
 import glob, hashlib, json, os, re, shutil
 from html import escape as h
 from urllib.parse import quote
-import switcher
+import construction, switcher
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SITE, OUT = 'https://10boot.com', '../site'
 DISCORD = 'https://discord.com/invite/3hx3jBcs7Z'
@@ -29,7 +29,7 @@ FEED = sorted(json.load(open('data/feed.json')), key=lambda v: v['date'], revers
 MONTHS = 'January February March April May June July August September October November December'.split()
 day = lambda d: f"{int(d[8:])} {MONTHS[int(d[5:7]) - 1]} {d[:4]}"
 shutil.rmtree(OUT, ignore_errors=True); shutil.copytree('assets', OUT + '/assets')
-with open(OUT + '/assets/site.css', 'a', encoding='utf-8') as f: f.write(switcher.CSS)
+with open(OUT + '/assets/site.css', 'a', encoding='utf-8') as f: f.write(switcher.CSS + construction.CSS)
 with open(OUT + '/assets/site.js', 'a', encoding='utf-8') as f: f.write(switcher.JS)
 urls = []
 
@@ -51,7 +51,7 @@ def write(path, title, body, desc=DESC, image=None, index=True, home=False, unli
 <link rel="stylesheet" href="/assets/clan-style.css"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://10boot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="in">{switcher.html("10Boot", LOGO)}<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul>{nav}</ul></nav><div class="watch"><a href="{TW}" aria-label="10Boot on Twitch" title="Twitch"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a><a href="{YT}" aria-label="10Boot on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div></header>
+{construction.HTML}<header class="bar"><div class="in">{switcher.html("10Boot", LOGO)}<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul>{nav}</ul></nav><div class="watch"><a href="{TW}" aria-label="10Boot on Twitch" title="Twitch"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a><a href="{YT}" aria-label="10Boot on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div></header>
 <main id="main">{body if home else f'<div class="in page">{body}</div>'}</main>
 <footer><div class="in"><p><a href="{YT}">YouTube</a> &nbsp; <a href="{TW}">Twitch</a> &nbsp; <a href="{TT}">TikTok</a> &nbsp; <a href="{IG}">Instagram</a> &nbsp; <a href="{DISCORD}">Discord</a> &nbsp; <a href="/cloudbot/">Chat commands</a> &nbsp; <a href="{CLAN}">Clan stats and events</a></p>
 <p>This is a fan-made site. Old School RuneScape and its item icons belong to Jagex, which does not run or endorse this site. Fonts are built from <a href="https://github.com/RuneStar/fonts">RuneStar fonts</a> (CC0). Colours follow the <a href="https://skelspanels.com/osrs/styleguide/">SkelsPanels OSRS Style Guide</a>.</p></div></footer></body></html>'''
@@ -82,8 +82,7 @@ VIDEOS = [v for v in FEED if v.get('kind') == 'video']
 # The most viewed videos must be on the home page for the Popular button, even when they are older.
 top = {v['slug'] for v in sorted(VIDEOS, key=lambda v: -v['views'])[:12]}
 home_cards = ''.join(card(v, n, n >= 12) for n, v in enumerate(VIDEOS) if n < 12 or v['slug'] in top)
-# Guides are greyed out until Ryan opens them up. Then swap the <span> for btn('Read my guides', 'https://guides.10boot.com/').
-LEARN = f'''<section class="panel learn" aria-labelledby="learn"><h2 class="title" id="learn">Learn new content</h2><div class="body"><p class="rs">If you're looking to learn new content, check out my videos or read my guides.</p>{btn('Watch my videos', '/feed/')}<span class="btn rs off">Read my guides<small>Coming soon</small></span></div></section>'''
+LEARN = f'''<section class="panel learn" aria-labelledby="learn"><h2 class="title" id="learn">Learn new content</h2><div class="body"><p class="rs">If you're looking to learn new content, check out my videos or read my guides.</p>{btn('Watch my videos', '/feed/')}{btn('Read my guides', 'https://guides.10boot.com/')}</div></section>'''
 by_slug = {v['slug']: v for v in FEED}
 for label, slug in START_HERE:
     if slug not in by_slug: raise SystemExit(f'START_HERE: no video in data/feed.json has the slug "{slug}" ({label})')
