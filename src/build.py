@@ -2,7 +2,7 @@
 Page wording is below. Videos are in data/feed.json. Links are written relative to each page, so the
 site works at 10boot.com and at a preview address in a subfolder.
 The contact address comes from the CONTACT_EMAIL setting; without it, pages point to Discord instead."""
-import json, os, re, shutil
+import glob, hashlib, json, os, re, shutil
 from html import escape as h
 from urllib.parse import quote
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -149,6 +149,16 @@ for n, v in enumerate(FEED):
 redirect('/home/', '/'); redirect('/merch/5670542/', '/merch/'); redirect('/the-bootcamp/', CLAN + '#about-us'); redirect('/chatbot/', '/cloudbot/')
 write('/404.html', 'Page not found', f'''<h1>Nothing interesting happens.</h1><p class="lede">That page isn’t here any more. These might be what you were after.</p><section class="panel"><div class="body acts">{btn('Home', '/')}{btn('Videos', '/feed/')}{btn('Join Discord', DISCORD)}</div></section>
 <script>{{const here=location.pathname.replace(/\\/+$/,''),p=here.toLowerCase(),m=p.match(/^\\/10boottv1?(\\/.*)?$/);if(m)location.replace((m[1]||'')+'/');else if(p!==here)location.replace(p+'/')}}</script>''', index=False)
+# Browsers keep files for 10 minutes, so a new page could be shown with an old style file.
+# Each address carries a fingerprint of the file, so a changed file is always fetched again.
+def stamp(path, pattern):
+    def one(m):
+        f = OUT + m[2] if m[2].startswith('/') else os.path.join(os.path.dirname(path), m[2])
+        return f'{m[1]}{m[2]}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}{m[3]}'
+    text = open(path, encoding='utf-8').read()
+    open(path, 'w', encoding='utf-8').write(re.sub(pattern, one, text))
+for f in glob.glob(OUT + '/**/*.css', recursive=True): stamp(f, r'(url\()([^)?:]+\.(?:png|webp))(\))')
+for f in glob.glob(OUT + '/**/*.html', recursive=True): stamp(f, r'((?:href|src)=")([^"?:]+\.(?:css|js))(")')
 open(OUT + '/robots.txt', 'w').write(f'User-agent: *\nDisallow:\nSitemap: {SITE}/sitemap.xml\n')
 open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{u}</loc></url>' for u in urls) + '</urlset>\n')
 print(f'Built {len(urls)} pages')
