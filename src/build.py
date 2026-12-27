@@ -78,6 +78,8 @@ VIDEOS = [v for v in FEED if v.get('kind') == 'video']
 # The most viewed videos must be on the home page for the Popular button, even when they are older.
 top = {v['slug'] for v in sorted(VIDEOS, key=lambda v: -v['views'])[:12]}
 home_cards = ''.join(card(v, n, n >= 12) for n, v in enumerate(VIDEOS) if n < 12 or v['slug'] in top)
+# Guides are greyed out until Ryan opens them up. Then swap the <span> for btn('Read my guides', 'https://guides.10boot.com/').
+LEARN = f'''<section class="panel learn" aria-labelledby="learn"><h2 class="title" id="learn">Learn new content</h2><div class="body"><p class="rs">If you're looking to learn new content, check out my videos or read my guides.</p>{btn('Watch my videos', '/feed/')}<span class="btn rs off">Read my guides<small>Coming soon</small></span></div></section>'''
 by_slug = {v['slug']: v for v in FEED}
 for label, slug in START_HERE:
     if slug not in by_slug: raise SystemExit(f'START_HERE: no video in data/feed.json has the slug "{slug}" ({label})')
@@ -85,7 +87,8 @@ start_cards = ''.join(f'<li><h3 class="rs">{h(label)}</h3>{cell(by_slug[slug])}<
 
 write('/', '10boot OSRS Community Hub', f'''<div class="hero"><div class="in"><div class="pitch"><h1>I'm 10boot!</h1>
 <p>I help Old School RuneScape players get into PvM and bossing without the confusion, gatekeeping, or max-gear requirements people think they need.</p>
-<nav class="menu links" aria-label="Find me on"><h2>Choose Option</h2><a class="rs" href="{YT}">Watch <span class="n">YouTube</span></a><a class="rs" href="{TW}">Follow <span class="s">Twitch</span></a><a class="rs" href="{DISCORD}">Join <span class="n">Discord</span></a></nav></div></div></div>
+<nav class="menu links" aria-label="Find me on"><h2>Choose Option</h2><a class="rs" href="{YT}">Watch <span class="n">YouTube</span></a><a class="rs" href="{TW}">Follow <span class="s">Twitch</span></a><a class="rs" href="{DISCORD}">Join <span class="n">Discord</span></a></nav></div>
+{LEARN}</div></div>
 <div class="in"><section class="panel live" id="live" hidden><h2 class="title">Live now on Twitch</h2><div class="body"><div class="wide"><div class="video"></div><div class="chatbox"></div></div></div></section>
 {panel('Start here', f'<ul class="cards picks">{start_cards}</ul>')}
 {panel('Latest videos', SORT + f'<ul class="cards" id="videos" data-show="12">{home_cards}</ul>' + btn('View all videos', '/feed/'))}
