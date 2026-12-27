@@ -20,5 +20,5 @@ The three "Start here" videos on the homepage are the `START_HERE` list near the
 ## Keep these
 
 - `slug` values in `src/data/feed.json` are the old shared video links. Changing one breaks links already posted.
-- The tip button goes to Streamlabs, which takes the payments.
+- There are no tips or donations, on purpose. The old /tip/ address goes to the homepage.
 - Visits per page are counted by GoatCounter: https://10boot.goatcounter.com. The Bootcamp site uses the same account.
