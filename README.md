@@ -17,6 +17,10 @@ To preview on your own computer, run `python3 src/build.py`, then `python3 -m ht
 
 The three "Start here" videos on the homepage are the `START_HERE` list near the top of `src/build.py`. Merch is out of the menu until it launches: the line above `NAV` in the same file says how to bring it back.
 
+## Site switcher
+
+The arrow beside the logo opens a menu of all three sites. It's `src/switcher.py`, and the file is identical in 10boot-website, bootcamp-website and guides-website, so change all three together. The menus only list their own site's pages. Set `GUIDES_OPEN` to `True` in all three when the guides are ready to be linked from the other sites.
+
 ## Keep these
 
 - `slug` values in `src/data/feed.json` are the old shared video links. Changing one breaks links already posted.

@@ -5,6 +5,7 @@ The contact address comes from the CONTACT_EMAIL setting; without it, pages poin
 import glob, hashlib, json, os, re, shutil
 from html import escape as h
 from urllib.parse import quote
+import switcher
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SITE, OUT = 'https://10boot.com', '../site'
 DISCORD = 'https://discord.com/invite/3hx3jBcs7Z'
@@ -15,8 +16,9 @@ YT, TW = 'https://www.youtube.com/@10boot', 'https://www.twitch.tv/10boottv'
 TT, IG = 'https://www.tiktok.com/@10bootosrs', 'https://www.instagram.com/10boot_osrs/'
 CONTACT = os.environ.get('CONTACT_EMAIL', '').strip()
 DESC = 'Guides, tips and tricks, streams, a Discord community and an in-game clan. Old School RuneScape PvM content for the average dude.'
+# The other two sites are in the switcher beside the logo (switcher.py), not in the menu. The logo is the Home link.
 # Merch is out of the menu until it launches. To bring it back, add ('Merch', '/merch/') before Contact.
-NAV = [('Home', '/'), ('Videos', '/feed/'), ('Affiliates', '/affiliates/'), ('Contact', '/contact/'), ('Join the Community', CLAN)]
+NAV = [('Videos', '/feed/'), ('Affiliates', '/affiliates/'), ('Contact', '/contact/')]
 # The three "Start here" videos on the homepage: label, then the last part of the video's address on this site.
 START_HERE = [
     ('New to the game', '57952708_the_only_new_player_guide_you_need_osrs'),
@@ -27,8 +29,11 @@ FEED = sorted(json.load(open('data/feed.json')), key=lambda v: v['date'], revers
 MONTHS = 'January February March April May June July August September October November December'.split()
 day = lambda d: f"{int(d[8:])} {MONTHS[int(d[5:7]) - 1]} {d[:4]}"
 shutil.rmtree(OUT, ignore_errors=True); shutil.copytree('assets', OUT + '/assets')
+with open(OUT + '/assets/site.css', 'a', encoding='utf-8') as f: f.write(switcher.CSS)
+with open(OUT + '/assets/site.js', 'a', encoding='utf-8') as f: f.write(switcher.JS)
 urls = []
 
+LOGO = '<img class="me" src="/assets/avatar.webp" width="40" height="40" alt=""><b class="rs">10Boot OSRS</b>'
 def save(path, html):
     f = OUT + (path + 'index.html' if path.endswith('/') else path)
     os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(html)
@@ -46,7 +51,7 @@ def write(path, title, body, desc=DESC, image=None, index=True, home=False, unli
 <link rel="stylesheet" href="/assets/clan-style.css"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://10boot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="in"><a href="/"><img class="me" src="/assets/avatar.webp" width="40" height="40" alt=""><b class="rs">10Boot OSRS</b></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul>{nav}</ul></nav><div class="watch"><a href="{TW}" aria-label="10Boot on Twitch" title="Twitch"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a><a href="{YT}" aria-label="10Boot on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div></header>
+<header class="bar"><div class="in">{switcher.html("10Boot", LOGO)}<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul>{nav}</ul></nav><div class="watch"><a href="{TW}" aria-label="10Boot on Twitch" title="Twitch"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a><a href="{YT}" aria-label="10Boot on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div></header>
 <main id="main">{body if home else f'<div class="in page">{body}</div>'}</main>
 <footer><div class="in"><p><a href="{YT}">YouTube</a> &nbsp; <a href="{TW}">Twitch</a> &nbsp; <a href="{TT}">TikTok</a> &nbsp; <a href="{IG}">Instagram</a> &nbsp; <a href="{DISCORD}">Discord</a> &nbsp; <a href="/cloudbot/">Chat commands</a> &nbsp; <a href="{CLAN}">Clan stats and events</a></p>
 <p>This is a fan-made site. Old School RuneScape and its item icons belong to Jagex, which does not run or endorse this site. Fonts are built from <a href="https://github.com/RuneStar/fonts">RuneStar fonts</a> (CC0). Colours follow the <a href="https://skelspanels.com/osrs/styleguide/">SkelsPanels OSRS Style Guide</a>.</p></div></footer></body></html>'''
@@ -86,7 +91,7 @@ start_cards = ''.join(f'<li><h3 class="rs">{h(label)}</h3>{cell(by_slug[slug])}<
 
 write('/', '10boot OSRS Community Hub', f'''<div class="hero"><div class="in"><div class="pitch"><h1>I'm 10boot!</h1>
 <p>I help Old School RuneScape players get into PvM and bossing without the confusion, gatekeeping, or max-gear requirements people think they need.</p>
-<nav class="menu links" aria-label="Find me on"><h2>Choose Option</h2><a class="rs" href="{YT}">Watch <span class="n">YouTube</span></a><a class="rs" href="{TW}">Follow <span class="s">Twitch</span></a><a class="rs" href="{DISCORD}">Join <span class="n">Discord</span></a></nav></div>
+<nav class="menu links" aria-label="Find me on"><h2>Choose Option</h2><a class="rs" href="{YT}">Watch <span class="n">YouTube</span></a><a class="rs" href="{TW}">Follow <span class="s">Twitch</span></a><a class="rs" href="{DISCORD}">Join <span class="n">Discord</span></a><a class="rs" href="{CLAN}">Visit <span class="i">Bootcamp</span></a></nav></div>
 {LEARN}</div></div>
 <div class="in"><section class="panel live" id="live" hidden><h2 class="title">Live now on Twitch</h2><div class="body"><div class="wide"><div class="video"></div><div class="chatbox"></div></div></div></section>
 {panel('Start here', f'<ul class="cards picks">{start_cards}</ul>')}
