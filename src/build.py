@@ -80,8 +80,9 @@ SOON = '<div class="soon"><img src="/assets/bootcamp-sticker.webp" width="431" h
 # update_feed.py sets each upload's kind: video, short or stream.
 VIDEOS = [v for v in FEED if v.get('kind') == 'video']
 # The most viewed videos must be on the home page for the Popular button, even when they are older.
-top = {v['slug'] for v in sorted(VIDEOS, key=lambda v: -v['views'])[:12]}
-home_cards = ''.join(card(v, n, n >= 12) for n, v in enumerate(VIDEOS) if n < 12 or v['slug'] in top)
+HOME_VIDEOS = 4
+top = {v['slug'] for v in sorted(VIDEOS, key=lambda v: -v['views'])[:HOME_VIDEOS]}
+home_cards = ''.join(card(v, n, n >= HOME_VIDEOS) for n, v in enumerate(VIDEOS) if n < HOME_VIDEOS or v['slug'] in top)
 LEARN = f'''<section class="panel learn" aria-labelledby="learn"><h2 class="title" id="learn">Learn new content</h2><div class="body"><p class="rs">If you're looking to learn new content, check out my videos or read my guides.</p>{btn('Watch my videos', '/feed/')}{btn('Read my guides', 'https://guides.10boot.com/')}</div></section>'''
 by_slug = {v['slug']: v for v in FEED}
 for label, slug in START_HERE:
@@ -94,7 +95,7 @@ write('/', '10boot OSRS Community Hub', f'''<div class="hero"><div class="in"><d
 {LEARN}</div></div>
 <div class="in"><section class="panel live" id="live" hidden><h2 class="title">Live now on Twitch</h2><div class="body"><div class="wide"><div class="video"></div><div class="chatbox"></div></div></div></section>
 {panel('Start here', f'<ul class="cards picks">{start_cards}</ul>')}
-{panel('Latest videos', SORT + f'<ul class="cards" id="videos" data-show="12">{home_cards}</ul>' + btn('View all videos', '/feed/'))}
+{panel('Latest videos', SORT + f'<ul class="cards" id="videos" data-show="{HOME_VIDEOS}">{home_cards}</ul>' + btn('View all videos', '/feed/'))}
 <section class="panel" id="offline"><h2 class="title">Follow me on Twitch</h2><div class="body prose"><p>I stream learner raids and learn new content on my own account. Learners welcome. Come hang out.</p>{btn('Follow on Twitch', TW)}</div></section>
 <section class="wide flip about discord"><a class="panel" href="{DISCORD}"><img class="photo pix" src="/assets/bootcamp-discord.webp" width="500" height="500" alt="Join the Bootcamp clan and Discord community" loading="lazy"></a>
 <div class="panel"><h2 class="title">Join the Discord</h2><div class="body prose"><p>My Discord isn’t just a place to hang out. It’s a place to improve.</p><p>We have dedicated, experienced players that are keen to get you up to scratch and help build up our community! Whether you’re preparing for your first fire cape or learning raids, there are people ready to help.</p>
