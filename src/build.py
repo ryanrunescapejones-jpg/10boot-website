@@ -17,7 +17,8 @@ TT, IG = 'https://www.tiktok.com/@10bootosrs', 'https://www.instagram.com/10boot
 CONTACT = os.environ.get('CONTACT_EMAIL', '').strip()
 DESC = 'Guides, tips and tricks, streams, a Discord community and an in-game clan. Old School RuneScape PvM content for the average dude.'
 # The other two sites are in the switcher beside the logo (switcher.py), not in the menu. The logo is the Home link.
-# Merch is out of the menu until it launches. To bring it back, add ('Merch', '/merch/') before Contact.
+# Merch is out of the menu and off the homepage until it launches. To bring it back, add ('Merch', '/merch/') before Contact,
+# and {panel('Merch', SOON)} before the last </div> of the homepage. The /merch/ page stays up for old links.
 NAV = [('Videos', '/feed/'), ('Affiliates', '/affiliates/'), ('Contact', '/contact/')]
 # The three "Start here" videos on the homepage: label, then the last part of the video's address on this site.
 START_HERE = [
@@ -104,8 +105,7 @@ write('/', '10boot OSRS Community Hub', f'''<div class="hero"><div class="in"><d
 <section class="wide flip about"><div class="panel"><img class="photo" src="/assets/portrait.webp" width="720" height="720" alt="10boot's character, with a moustache and a red jacket" loading="lazy"></div>
 <div class="scroll-panel"><div class="body prose"><h2 style="color:var(--jred)">About me</h2><p>I make OSRS PvM guides covering boss mechanics, gear progression, upgrades on a budget, and practical tips that make difficult content feel achievable, even if you're not maxed and not rich.</p>
 <p>Most of my content is aimed at beginner and mid-level players who want to learn boss mechanics, improve their fundamentals, and actually enjoy the game instead of feeling stuck or overwhelmed.</p>
-<p>Thanks for checking me out!</p></div></div></section>
-{panel('Merch', SOON)}</div>''', home=True)
+<p>Thanks for checking me out!</p></div></div></section></div>''', home=True)
 
 # The privacy page for all three sites. Only the tiny footer link leads here. Update it, and PRIVACY_DATE, when a site
 # starts collecting, storing or loading something new. The button works through the nocount cookie, see counter.py.

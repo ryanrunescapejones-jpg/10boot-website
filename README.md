@@ -15,7 +15,7 @@ The Bossing Roadmap is unlisted: it is still at `/bossing-roadmap/`, but nothing
 
 To preview on your own computer, run `python3 src/build.py`, then `python3 -m http.server -d site` and open http://localhost:8000.
 
-The three "Start here" videos on the homepage are the `START_HERE` list near the top of `src/build.py`. Merch is out of the menu until it launches: the line above `NAV` in the same file says how to bring it back.
+The three "Start here" videos on the homepage are the `START_HERE` list near the top of `src/build.py`. Merch is out of the menu and off the homepage until it launches: the comment above `NAV` in the same file says how to bring it back.
 
 ## Site switcher
 
@@ -23,7 +23,7 @@ The arrow beside the logo opens a menu of all three sites. It's `src/switcher.py
 
 ## Construction tape
 
-The UNDER CONSTRUCTION tape above the header is `src/construction.py`, also identical in all three. To take it down, set `UNDER_CONSTRUCTION` to `False` in each.
+The UNDER CONSTRUCTION tape above the header is `src/construction.py`, the same in all three except for `UNDER_CONSTRUCTION`, which turns it on or off for that site. It's only up on the guides site.
 
 ## Visit counts and privacy
 
