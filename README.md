@@ -25,6 +25,10 @@ The arrow beside the logo opens a menu of all three sites. It's `src/switcher.py
 
 The UNDER CONSTRUCTION tape above the header is `src/construction.py`, also identical in all three. To take it down, set `UNDER_CONSTRUCTION` to `False` in each.
 
+## Visit counts and privacy
+
+`src/counter.py` holds the GoatCounter snippet and the tiny Privacy link in the footer. It's identical in 10boot-website, bootcamp-website and guides-website, so change all three together. The privacy page for all three sites is https://10boot.com/privacy/, written in `src/build.py` of 10boot-website. Update it when a site starts collecting, storing or loading something new.
+
 ## Keep these
 
 - `slug` values in `src/data/feed.json` are the old shared video links. Changing one breaks links already posted.
