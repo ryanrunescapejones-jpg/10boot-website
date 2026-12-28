@@ -14,7 +14,6 @@ CC, AMAZON = 'https://creatorcrafted.com/?ref=10boot', 'https://www.amazon.co.uk
 CLAN = 'https://bootcamp.10boot.com/'
 YT, TW = 'https://www.youtube.com/@10boot', 'https://www.twitch.tv/10boottv'
 TT, IG = 'https://www.tiktok.com/@10bootosrs', 'https://www.instagram.com/10boot_osrs/'
-PARENT = 'parent=10boot.com&amp;parent=www.10boot.com'  # Twitch only plays inside the sites named here
 CONTACT = os.environ.get('CONTACT_EMAIL', '').strip()
 DESC = 'Guides, tips and tricks, streams, a Discord community and an in-game clan. Old School RuneScape PvM content for the average dude.'
 # The other two sites are in the switcher beside the logo (switcher.py), not in the menu. The logo is the Home link.
@@ -94,10 +93,10 @@ write('/', '10boot OSRS Community Hub', f'''<div class="hero"><div class="in"><d
 <p>I help Old School RuneScape players get into PvM and bossing without the confusion, gatekeeping, or max-gear requirements people think they need.</p>
 <nav class="menu links" aria-label="Find me on"><h2>Choose Option</h2><a class="rs" href="{YT}">Watch <span class="n">YouTube</span></a><a class="rs" href="{TW}">Follow <span class="s">Twitch</span></a><a class="rs" href="{DISCORD}">Join <span class="n">Discord</span></a><a class="rs" href="{CLAN}">Visit <span class="i">Bootcamp</span></a></nav></div>
 {LEARN}</div></div>
-<div class="in">{panel('Start here', f'<ul class="cards picks">{start_cards}</ul>')}
+<div class="in"><section class="panel live" id="live" hidden><h2 class="title">Live now on Twitch</h2><div class="body"><div class="wide"><div class="video"></div><div class="chatbox"></div></div></div></section>
+{panel('Start here', f'<ul class="cards picks">{start_cards}</ul>')}
 {panel('Latest videos', SORT + f'<ul class="cards" id="videos" data-show="{HOME_VIDEOS}">{home_cards}</ul>' + btn('View all videos', '/feed/'))}
-<section class="panel" id="twitch"><h2 class="title">Follow me on Twitch</h2><div class="body prose"><p>I stream learner raids and learn new content on my own account. Learners welcome. Come hang out.</p>{btn('Follow on Twitch', TW)}</div>
-<div class="stream"><a class="video" href="{TW}" data-embed="https://player.twitch.tv/?channel=10boottv&amp;{PARENT}" data-chat="https://www.twitch.tv/embed/10boottv/chat?darkpopout&amp;{PARENT}" data-title="10boot on Twitch" aria-label="Play the Twitch stream"><span class="clip rs"></span><span class="play rs">Play stream</span></a><p class="note">Pressing Play loads Twitch, which uses its own cookies.</p></div></section>
+<section class="panel" id="offline"><h2 class="title">Follow me on Twitch</h2><div class="body prose"><p>I stream learner raids and learn new content on my own account. Learners welcome. Come hang out.</p>{btn('Follow on Twitch', TW)}</div></section>
 <section class="wide flip about discord"><a class="panel" href="{DISCORD}"><img class="photo pix" src="/assets/bootcamp-discord.webp" width="500" height="500" alt="Join the Bootcamp clan and Discord community" loading="lazy"></a>
 <div class="panel"><h2 class="title">Join the Discord</h2><div class="body prose"><p>My Discord isn’t just a place to hang out. It’s a place to improve.</p><p>We have dedicated, experienced players that are keen to get you up to scratch and help build up our community! Whether you’re preparing for your first fire cape or learning raids, there are people ready to help.</p>
 <p>We also have an active in-game clan, so you’re not stuck playing solo. You can find teams, learn group content, or just play alongside other people working toward the same goals.</p><p>The community is open to everyone. The focus is on helping each other improve without ego or gatekeeping.</p>
@@ -122,7 +121,8 @@ write('/privacy/', 'Privacy', f'''<h1>Privacy</h1><section class="panel"><div cl
 <h2>Clan members</h2><p>The Bootcamp site shows clan members' usernames, stats, achievements and competition results from Wise Old Man, as well as Discord events and who hosts them. Some clan photos show usernames too. This is there to show what the clan is up to.</p>
 <p>If you'd rather not be on the site, {write_to} and I'll take you off. The site's files are public on GitHub, so older versions can still be seen there.</p>
 <h2>Other companies</h2><ul><li>GitHub hosts the sites and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs visitors' IP addresses</a> for security.</li>
-<li>Video pictures come from YouTube, so Google sees your IP address when they load. The YouTube and Twitch players only load when you press Play. After that, they can use their own cookies.</li>
+<li>Video pictures come from YouTube, so Google sees your IP address when they load. The YouTube player only loads when you press Play. After that, it can use its own cookies.</li>
+<li>The 10boot.com homepage loads Twitch to check if I'm live, and shows the stream and chat if I am. Twitch sees your IP address and can use its own cookies.</li>
 <li>Links to shops, Discord and other sites take you to places with their own privacy policies. Shops can tell that you came from my affiliate links.</li></ul>
 <p>Some of these companies are outside the UK, including in the US.</p>
 <h2>If you contact me</h2><p>I use your message and contact details to reply, and keep them only as long as I need them for that.</p>
@@ -152,7 +152,7 @@ write('/affiliates/', 'Affiliates', f'''<h1>Affiliates</h1><p class="lede">Purch
 <section class="panel aff"><span class="ad">Ad</span><a class="shot white" href="{AMAZON}" tabindex="-1" aria-hidden="true"><img class="photo" src="/assets/amazon.webp" width="900" height="506" alt=""></a>
 <div class="prose"><h2>My setup on Amazon</h2><p class="lede">Take a look at the peripherals and streaming equipment I use.</p>
 <nav class="menu" aria-label="Amazon links"><h3>Choose Option</h3><a class="rs" href="{AMAZON}">Browse <span class="i">My Amazon shop</span></a><a class="rs" href="https://amzn.to/4aPQKcp">View <span class="i">Gaming peripherals</span></a></nav></div></section>
-<p class="note">These are affiliate links, so I may earn a commission when you buy through them.</p>''', 'Creator Crafted OSRS merch and Natura Pine toothpicks with 10% off, and the peripherals and streaming equipment 10boot uses.')
+<p class="note">These are affiliate links, so I may earn a commission when you buy through them. As an Amazon Associate I earn from qualifying purchases.</p>''', 'Creator Crafted OSRS merch and Natura Pine toothpicks with 10% off, and the peripherals and streaming equipment 10boot uses.')
 
 reach = f'''<p class="lede">For business enquiries and sponsorship, please contact me via email.</p><p><a href="mailto:{h(CONTACT)}">{h(CONTACT)}</a></p>{btn('Send an email', 'mailto:' + h(CONTACT))}''' if CONTACT else f'<p class="lede">For business enquiries and sponsorship, please message me on Discord.</p>{btn("Join Discord", DISCORD)}'
 write('/contact/', 'Contact', f'''<h1>Contact</h1><section class="panel"><div class="body prose">{reach}<p style="margin-top:16px">For help with a boss, or just to chat, <a href="{DISCORD}">come and find us on Discord</a>.</p></div></section>''', 'Contact 10boot about business enquiries and sponsorship.')
