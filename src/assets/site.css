@@ -27,6 +27,8 @@ main h1{font-size:64px;line-height:1;text-shadow:3px 3px 0 var(--ink);max-width:
 /* #offline shows unless the live player does, so the two never appear together. */
 .live[hidden],.live:not([hidden])~#offline{display:none}.live .wide{gap:14px}.live iframe{width:100%;border:0}
 #probe{position:fixed;left:-1200px;top:0;width:420px;height:320px}
+/* the small Ad label on each affiliate panel */
+.aff{position:relative}.ad{position:absolute;left:8px;top:8px;z-index:1;padding:3px 8px;background:var(--ink);color:#fff;font:600 14px/1.3 system-ui,sans-serif}
 table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:400;color:var(--yellow);padding:8px 10px}td{padding:10px;vertical-align:top;overflow-wrap:anywhere}tbody tr:nth-child(odd){background:#3a3329}td:first-child{color:var(--orange);white-space:nowrap}
 .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .soon{display:flex;align-items:center;justify-content:center;gap:32px;padding:16px 0}.soon img{width:200px;height:auto;image-rendering:auto}.soon .y{font-size:48px;margin-bottom:10px}
